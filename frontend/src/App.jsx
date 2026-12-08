@@ -30,7 +30,7 @@ function App() {
 
     console.log("API Response:", response.data);
 
-    setChildren(response.data);
+    setChildren(Array.isArray(response.data) ? response.data : []);
   } catch (error) {
     console.error("Error:", error);
   }

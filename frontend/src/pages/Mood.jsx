@@ -34,13 +34,31 @@ function Mood() {
     }
   }
 
-  const speech = new SpeechSynthesisUtterance(
-    `You are feeling ${mood.name}. Great! Let's continue.`
-  );
+  const moodMessages = {
+    happy: "You are feeling happy. That is wonderful! Let's continue.",
+    okay: "You are feeling okay. That is alright. Let's continue.",
+    sad: "You are feeling sad. It is okay to feel sad. Let's take a deep breath, and continue together.",
+    angry: "You are feeling angry. It is okay. Let's take a slow deep breath, and continue together.",
+    tired: "You are feeling tired. It is okay to rest. Let's go slowly, and continue together.",
+  };
 
+  const message =
+    moodMessages[mood.name.toLowerCase()] ||
+    `You are feeling ${mood.name}. We are here with you. Let's continue together.`;
+
+  const speech = new SpeechSynthesisUtterance(message);
+
+  // normal voice first
   speech.rate = 0.9;
   speech.pitch = 1.1;
   speech.volume = 1;
+
+  // softer voice for difficult moods (this overrides the normal voice)
+  const calmMoods = ["sad", "angry", "tired"];
+  if (calmMoods.includes(mood.name.toLowerCase())) {
+    speech.rate = 0.8;
+    speech.pitch = 0.9;
+  }
 
   window.speechSynthesis.cancel();
   window.speechSynthesis.speak(speech);

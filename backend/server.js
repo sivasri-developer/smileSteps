@@ -8,6 +8,9 @@ import moodRoutes from "./routes/moodRoutes.js";
 import activityProgressRoutes from "./routes/activityProgressRoutes.js";
 import dashboardRoutes from "./routes/dashboardRoutes.js";
 
+import dns from "dns";
+dns.setServers(["8.8.8.8", "1.1.1.1"]);
+
 
 // Load environment variables
 dotenv.config();
