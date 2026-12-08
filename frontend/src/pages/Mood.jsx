@@ -2,6 +2,13 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./../styles/Mood.css";
 import { saveMood } from "../services/moodService";
+const moodScreenMessages = {
+  happy: "😊 You are happy! Wonderful!",
+  okay: "🙂 You are okay. That's alright!",
+  sad: "💙 It's okay to feel sad. We are here with you.",
+  angry: "🌈 It's okay to feel angry. Let's breathe slowly.",
+  tired: "😴 It's okay to rest. Let's go slowly.",
+};
 function Mood() {
   const navigate = useNavigate();
 
@@ -87,19 +94,23 @@ function Mood() {
           </button>
         ))}
       </div>
+      
 
-      {selectedMood && (
-        <>
-          <h2>⭐ Great Job! ⭐</h2>
+     {selectedMood && (
+  <>
+    <h2>
+      {moodScreenMessages[selectedMood.toLowerCase()] ||
+        "We are here with you."}
+    </h2>
 
-          <button
-            className="continue-btn"
-            onClick={() => navigate("/activity")}
-          >
-            Continue ➜
-          </button>
-        </>
-      )}
+    <button
+      className="continue-btn"
+      onClick={() => navigate("/activity")}
+    >
+      Continue ➜
+    </button>
+  </>
+)}
     </div>
   );
 }
